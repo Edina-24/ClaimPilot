@@ -1,31 +1,51 @@
 # ClaimPilot: AI Cashless Claims, Discharge & Claim-Status Copilot
 
-A Flask + HTML/CSS prototype. It ingests messy claim packets (bills, discharge summaries, policy e-cards, pre-auth forms and so on), checks coverage against policy clauses, validates medical necessity and length of stay against a guideline table, and audits the bill. It scores **fraud risk** and **delay risk**, recommends **Approve / Query / Reject** with a confidence score and cited reasons, and sends every case to a **human reviewer**. Each reviewer action is stored in the `review_actions` table.
+> **🚀 Live Demo:** [Open ClaimPilot](https://claimpilot-6ft6.onrender.com)
+
+A Flask + HTML/CSS prototype that ingests messy claim packets (bills, discharge summaries, policy e-cards, pre-auth forms and so on), checks coverage against policy clauses, validates medical necessity and length of stay against a guideline table, and audits the bill. It scores **fraud risk** and **delay risk**, recommends **Approve / Query / Reject** with a confidence score and cited reasons, and sends every case to a **human reviewer**. Each reviewer action is stored in the `review_actions` table.
+
+**[🌐 Try the Live Application](https://claimpilot-6ft6.onrender.com)**
+
+---
 
 It runs fully offline for extraction and decisions. Decisions come from deterministic, explainable rules. Gemini (configured in `.env`) is optional and is used only for narratives, multilingual patient messages and the vision-agent fallback. Azure OpenAI or OpenAI remain supported fallbacks. The LLM never makes the decision.
 
 ---
 
-## Quick start
+## Quick Start
 
-**Windows:** double-click `run.bat` (or run it from a VS Code terminal).
+**Windows:** Double-click `run.bat` (or run it from a VS Code terminal).
 
-**Manual setup:**
+### Manual Setup
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+```
+
+**Windows:**
+```bash
+.venv\Scripts\activate
+```
+
+**macOS/Linux:**
+```bash
+source .venv/bin/activate
+```
+
+```bash
 pip install -r requirements.txt
 python app.py
 ```
-Open http://127.0.0.1:5000. On first run, the database (`instance/claims.db`) is created and loaded with 16 synthetic claim packets.
+
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). On first run, the database (`instance/claims.db`) is created and loaded with 16 synthetic claim packets.
 
 To rebuild the demo data, run `python seed.py`, or click **Reset demo data** on the tracker.
 
 ---
 
-## Demo walkthrough (about 5 minutes)
+## Demo Walkthrough (about 5 minutes)
 
-| Claim | Scenario | What the copilot does |
+| **Claim** | **Scenario** | **What the copilot does** |
 |---|---|---|
 | CLM-1001 | Clean appendectomy | **Approve** (97%), fast-track |
 | CLM-1002 | Cataract, ₹75k bill | Approve, capped at the ₹40k sub-limit, **Clause 5.2** |
@@ -44,7 +64,8 @@ To rebuild the demo data, run `python seed.py`, or click **Reset demo data** on 
 | CLM-1015 | Accident 14 days into the policy | Approve: accident exempt from the 30-day wait (3.1); MLC required |
 | CLM-1016 | Heart attack (STEMI) with angioplasty, over the remaining sum insured | Approve, capped at available SI (2.3) |
 
-Suggested flow:
+### Suggested Demo Flow
+
 1. **Claim Tracker**: owner, pending action, delay reason and SLA for every claim.
 2. **CLM-1010** (reviewer screen): the recommendation with its reasons and clause citations, risk factors, payable computation, coverage, clinical and billing checks, and extracted fields with confidence scores.
 3. **Approve**, **Raise Query** or **Reject** a claim. Then look at **Audit Trail**: the action is in `review_actions`, overrides of the AI are flagged, and the agreement rate is tracked.
@@ -56,33 +77,39 @@ Suggested flow:
 
 ## Architecture
 
-```
+```text
 app.py                  Flask routes (tracker, queue, reviewer screen, patient view, audit, APIs)
 db.py                   SQLite schema: policies, hospitals, claims, documents, review_actions, claim_events, audit_log
 seed.py                 Builds the demo DB from data/sample_packets
+
 engine/
-  extractor.py          Document classification + regex field extraction (label variants), line items, cross-doc consistency
-  policy_engine.py      Coverage rules -> each check cites its clause; payable computation (limits, sub-limits, co-pay, SI)
-  clinical.py           Guideline match, length-of-stay and medical-necessity validation
-  billing_audit.py      Missing documents, total mismatch, duplicate claims/lines, inflated totals/implants, padding
-  decision.py           Fraud risk, delay risk, Approve/Query/Reject + confidence, claim-journey/SLA tracker
-  review.py             Reviewer actions -> review_actions + audit_log, status transitions
-  patient_comms.py      Plain-language patient updates
-  llm.py                Optional: grounded reviewer brief, multilingual patient message, vision transcription
-  pipeline.py           ingest -> extract -> validate -> audit -> risk -> recommend -> track
+  extractor.py           Document classification + regex field extraction (label variants), line items, cross-doc consistency
+  policy_engine.py       Coverage rules -> each check cites its clause; payable computation (limits, sub-limits, co-pay, SI)
+  clinical.py            Guideline match, length-of-stay and medical-necessity validation
+  billing_audit.py       Missing documents, total mismatch, duplicate claims/lines, inflated totals/implants, padding
+  decision.py             Fraud risk, delay risk, Approve/Query/Reject + confidence, claim-journey/SLA tracker
+  review.py               Reviewer actions -> review_actions + audit_log, status transitions
+  patient_comms.py        Plain-language patient updates
+  llm.py                  Optional: grounded reviewer brief, multilingual patient message, vision transcription
+  pipeline.py              ingest -> extract -> validate -> audit -> risk -> recommend -> track
+
 data/
-  policy_wording.json   Synthetic policy wording (clause IDs cited in every decision)
-  guidelines.json       Synthetic guideline table (LOS, cost range, implant reference, admission criteria)
-  master_data.json      Policies + network hospitals
-  sample_packets/       16 synthetic claim packets (generated by scripts/generate_packets.py)
-templates/, static/     HTML + CSS UI
+  policy_wording.json    Synthetic policy wording (clause IDs cited in every decision)
+  guidelines.json        Synthetic guideline table (LOS, cost range, implant reference, admission criteria)
+  master_data.json       Policies + network hospitals
+  sample_packets/        16 synthetic claim packets (generated by scripts/generate_packets.py)
+
+templates/, static/      HTML + CSS UI
 ```
 
-### Database table: `review_actions`
-`id, claim_id, action (Approve|Query|Reject|Settle), reviewer, comments, approved_amount, query_items (JSON),
-ai_recommendation, ai_confidence, overrode_ai, previous_status, new_status, created_at`
+### Database Table: `review_actions`
 
-### How the scores work
+`id, claim_id, action (Approve|Query|Reject|Settle), reviewer, comments, approved_amount, query_items (JSON), ai_recommendation, ai_confidence, overrode_ai, previous_status, new_status, created_at`
+
+---
+
+## How the Scores Work
+
 - **Fraud risk (0–1):** weighted indicators. Examples: duplicate claim +60, name mismatch +20, inflated total +18, total mismatch +18, inflated implant +15, early claim after inception +10, LOS excess +8, non-payable padding +4. Every factor is shown on the reviewer screen.
 - **Delay risk (0–1):** missing documents, non-network hospital, clinical queries, high-severity billing flags, low extraction confidence, high claim value, previous queries, and time beyond SLA.
 - **Recommendation:**
@@ -92,16 +119,26 @@ ai_recommendation, ai_confidence, overrode_ai, previous_status, new_status, crea
   - Confidence reflects how strong the evidence is and the extraction quality. Low confidence or conflicting signals mark the case as *ambiguous*.
   - Every case needs reviewer sign-off.
 
-### Optional LLM (bonus features)
+---
+
+## Optional LLM (Bonus Features)
+
 Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in `.env`. Gemini is used without an additional Python SDK through the Gemini REST API. Azure OpenAI/OpenAI remain optional fallbacks. This turns on:
+
 - **LLM reviewer brief**: grounded only in the structured analysis, and cites clause IDs.
 - **Patient message in Hindi, Tamil, Telugu and other languages**: on the patient page.
 - **Vision agent**: upload a PNG or JPG of a scanned bill or handwritten prescription. It is transcribed, then passed through the same extractor.
 
-### OCR
+---
+
+## OCR
+
 Digital PDF pages are read with PyMuPDF/pypdf text extraction. Low-text or scanned pages are OCRed locally with Tesseract through `pytesseract`; Gemini vision is only a configured fallback. Install Tesseract OCR on Windows (for example with the UB Mannheim installer), add `C:\Program Files\Tesseract-OCR` to `PATH`, and set `TESSERACT_CMD` if needed. Handwriting or low-confidence OCR is marked `[illegible]`/uncertain and is never treated as a confirmed fact by the deterministic rules.
 
-### APIs
+---
+
+## APIs
+
 - `GET /api/claims/<id>`: full analysis as JSON
 - `GET /api/claims/<id>/status`: owner, pending action and delay reason (can be used by a voice or chat bot)
 
