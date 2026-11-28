@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_pill, rec_pill, risk_bar %}
+{% block title %}Review Queue{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Reviewer Queue</h1>
+  <p class="muted">Open claims prioritised by SLA breach, fraud risk and delay risk. Clean claims are marked so reviewers can clear them fast.</p></div>
+</div>
+<div class="queue">
+{% for c in claims %}
+  <a class="qcard {{ 'breach' if c.journey.sla_breached }}" href="{{ url_for('claim_detail', claim_id=c.claim_id) }}#decision">
+    <div class="qtop"><b>{{ c.claim_id }}</b> {{ status_pill(c.status) }} {% if c.journey.sla_breached %}<span class="tag bad">SLA breached</span>{% endif %}</div>
+    <div class="qname">{{ c.patient_name }} <span class="muted">· {{ c.hospital_name }}</span></div>
+    <div class="qamt">{{ c.claimed_amount|inr }} claimed · AI payable {{ c.payable_amount|inr }}</div>
+    <div class="qrow">{{ rec_pill(c.recommendation, c.confidence) }}{% if c.ambiguous %} <span class="tag warn">ambiguous</span>{% elif c.recommendation=='Approve' %} <span class="tag good">fast-track</span>{% endif %}</div>
+    <div class="qrisk"><span>Fraud</span>{{ risk_bar(c.fraud_risk) }}</div>
+    <div class="qrisk"><span>Delay</span>{{ risk_bar(c.delay_risk) }}</div>
+    <div class="qpend"><b>{{ c.journey.owner }}:</b> {{ c.journey.pending_action }}</div>
+  </a>
+{% else %}
+  <div class="card empty">Queue is empty — nothing waiting for review.</div>
+{% endfor %}
+</div>
+{% endblock %}

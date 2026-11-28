@@ -1,0 +1,22 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Bill No: SUN/26/88231
+Patient Name: Rahul Mehta
+Policy No: DHS-24-100101
+Date of Admission: 10/11/2026
+Date of Discharge: 12/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Single AC | 2 x 4,500 | 9,000
+Surgeon Fees | - | 35,000
+Anaesthetist Fees | - | 10,000
+OT Charges | - | 18,000
+Pharmacy & Medicines | - | 12,500
+Investigations (Lab & Radiology) | - | 6,800
+Surgical Consumables | - | 4,200
+Nursing Charges | 2 x 1,500 | 3,000
+-----------------------------------------------
+Grand Total: Rs. 98,500
+Authorised signatory, Billing Department

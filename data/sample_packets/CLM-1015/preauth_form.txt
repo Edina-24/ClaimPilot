@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Metro Ortho & Trauma Centre
+Hospital ID: HSP-1004
+Patient Name: Farhan Sheikh
+Policy No: DHS-26-100115
+Age: 26
+Date of Admission: 15/11/2026
+Provisional Diagnosis: Closed displaced fracture shaft of left femur following road traffic accident
+Proposed Line of Treatment: Closed reduction and intramedullary interlocking nailing, left femur
+Estimated Cost: Rs. 155,000
+Treating Doctor: Dr. V. Shetty (Orthopaedic Surgeon)

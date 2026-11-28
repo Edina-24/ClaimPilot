@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Your claim {{ claim.claim_id }}{% endblock %}
+{% block content %}
+{% set j = claim.journey %}
+<div class="patient-wrap">
+  <div class="card pcard">
+    <p class="muted">Claim {{ claim.claim_id }} · {{ claim.hospital_name }}</p>
+    <h1>{{ msg.greeting }}</h1>
+    <p class="headline">{{ msg.headline }}</p>
+
+    <ol class="journey mini">
+      {% for s in j.stages %}<li class="{{ s.state }}"><b>{{ s.name }}</b></li>{% endfor %}
+    </ol>
+    <div class="pbox"><span>Who has your claim now</span><b>{{ j.owner }}</b></div>
+    {% if claim.status in ('Awaiting Documents','Query Raised') %}<div class="pbox"><span>What is pending</span><b>{{ j.pending_action }}</b></div>{% endif %}
+
+    {% if msg.missing %}
+    <h2>Documents still needed</h2>
+    <ul class="missing">{% for m in msg.missing %}<li>✕ {{ m }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if msg.covered %}
+    <h2>Money summary</h2>
+    <ul class="plain">{% for c in msg.covered %}<li>{{ c }}</li>{% endfor %}</ul>
+    {% if msg.owe %}
+      <h3>Why you may need to pay part of the bill</h3>
+      <table class="grid compact">{% for o in msg.owe %}<tr><td>{{ o.text }} <small class="muted">(policy clause {{ o.clause }})</small></td><td class="num">{{ o.amount }}</td></tr>{% endfor %}
+        <tr class="total"><td>Estimated amount you pay the hospital</td><td class="num">{{ msg.owe_total }}</td></tr></table>
+    {% else %}
+      <p class="okline">✓ Based on current review, nothing is deducted from your bill.</p>
+    {% endif %}
+    {% endif %}
+
+    <h2>Next step</h2>
+    <p>{{ msg.next }}</p>
+
+    <form id="aiMsgForm" data-url="{{ url_for('patient_ai_message', claim_id=claim.claim_id) }}" class="lookup">
+      <input name="question" placeholder="Ask about my claim status…" aria-label="Question">
+      <select name="language"><option>English</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Bengali</option><option>Malayalam</option><option>Kannada</option></select>
+      <button class="btn">Explain in my language (AI)</button>
+    </form>
+    <pre id="aiMsgOut" class="brief" hidden></pre>
+    <p class="muted small">Last updated {{ claim.updated_at|dt }}. Amounts are estimates until the claim is approved. Status API: <code>{{ url_for('api_status', claim_id=claim.claim_id) }}</code></p>
+  </div>
+</div>
+{% endblock %}

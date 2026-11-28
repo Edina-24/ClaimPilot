@@ -1,0 +1,17 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+DISCHARGE SUMMARY
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Patient Name: Ananya Das
+Age / Sex: 45 / F
+Policy No: DHS-18-100113
+Date of Admission: 19/11/2026
+Date of Discharge: 21/11/2026
+Treating Doctor: Dr. K. Banerjee (Urologist)
+Chief Complaints: Severe left renal colic for 2 days, vomiting.
+Final Diagnosis: Left ureteric calculus 9 mm with hydronephrosis
+Procedure Performed: Left URSL with laser lithotripsy and DJ stenting
+Investigations: CT KUB: 9 mm left lower ureteric calculus with moderate hydronephrosis.
+Course in Hospital: Left URSL with holmium laser lithotripsy and DJ stent placement on 19/11/2026.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

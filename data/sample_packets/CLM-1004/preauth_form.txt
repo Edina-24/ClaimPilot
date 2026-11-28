@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Lotus Care Hospital
+Hospital ID: HSP-1002
+Patient Name: Kavya Reddy
+Policy No: DHS-22-100104
+Age: 27
+Date of Admission: 01/11/2026
+Provisional Diagnosis: Dengue fever (NS1 positive) without warning signs
+Proposed Line of Treatment: Medical management - IV fluids, antipyretics, platelet monitoring
+Estimated Cost: Rs. 73,000
+Treating Doctor: Dr. Meera Rao (Physician)

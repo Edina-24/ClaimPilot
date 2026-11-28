@@ -1,0 +1,13 @@
+Shanti Nursing Home
+Hospital Bill / Invoice
+Invoice # SNH-2026-1187
+Pt. Name: Ramesh Patil
+Policy #: DHS-22-100109
+DOA: 23/11/2026   DOD: 25/11/2026
+Description | Qty | Amt
+Room Charges - General | 2 days @ 1800 | 3600
+Doctor visit charges | 2 days @ 800 | 1600
+Medicines | - | 7400
+Laboratory | - | 3100
+Nursing | 2 days @ 500 | 1000
+Net Payable: INR 16700

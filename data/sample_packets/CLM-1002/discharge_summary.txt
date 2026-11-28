@@ -1,0 +1,17 @@
+GREENLEAF EYE CENTRE
+DISCHARGE SUMMARY
+Hospital: GreenLeaf Eye Centre
+Hospital ID: HSP-1003
+Patient Name: Priya Nair
+Age / Sex: 58 / F
+Policy No: DHS-21-100102
+Date of Admission: 18/11/2026
+Date of Discharge: 18/11/2026
+Treating Doctor: Dr. R. Subramanian (Ophthalmologist)
+Chief Complaints: Progressive painless diminution of vision right eye for 8 months.
+Final Diagnosis: Senile mature cataract, right eye
+Procedure Performed: Phacoemulsification with foldable IOL, right eye (day care)
+Investigations: Visual acuity RE 6/60, LE 6/9. Biometry (A-scan) done: IOL power +21.5D. Dense nuclear lens opacity RE.
+Course in Hospital: Uneventful phacoemulsification with IOL implantation under topical anaesthesia. Discharged same day.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

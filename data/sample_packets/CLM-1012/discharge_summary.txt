@@ -1,0 +1,12 @@
+Lotus Care Hospital
+--- Discharge Summary ---
+Pt. Name: Vikram Joshi    Age/Sex: 31/M
+Policy #: DHS-24-100112
+DOA: 24/11/2026   DOD: 26/11/2026
+Consultant: Dr. Meera Rao (Physician)
+Presenting complaints: Three episodes of loose stools since morning. Vitals stable, well hydrated, tolerating orally.
+Dx: Acute gastroenteritis
+Treatment given: Oral rehydration, antiemetics, observation
+Investigations: CBC within normal limits.
+Hospital course: Observed. Oral rehydration solution and tablets. Symptoms settled.
+Discharged in stable condition.

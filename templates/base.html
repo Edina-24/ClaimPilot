@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Claims Copilot{% endblock %} · AI Cashless Claims Copilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">
+    <span class="logo">✚</span>
+    <span><strong>ClaimPilot</strong><small>AI Cashless Claims Copilot</small></span>
+  </a>
+  <nav>
+    {% set ep = request.endpoint %}
+    {% if current_user and current_user.role == 'reviewer' %}
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep=='dashboard' }}">Claim Tracker</a>
+    <a href="{{ url_for('queue') }}" class="{{ 'active' if ep=='queue' }}">Review Queue</a>
+    {% elif current_user and current_user.role == 'hospital' %}
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep=='dashboard' }}">Hospital Dashboard</a>
+    <a href="{{ url_for('new_claim') }}" class="{{ 'active' if ep=='new_claim' }}">Submit Claim</a>
+    {% elif current_user and current_user.role == 'patient' %}
+    <a href="{{ url_for('patient_lookup') }}" class="{{ 'active' if ep in ('patient_lookup','patient_view') }}">My Claims</a>
+    {% endif %}
+    <a href="{{ url_for('policy_page') }}" class="{{ 'active' if ep=='policy_page' }}">Policy &amp; Guidelines</a>
+    {% if current_user and current_user.role == 'reviewer' %}
+    <a href="{{ url_for('audit_page') }}" class="{{ 'active' if ep=='audit_page' }}">Audit Trail</a>
+    {% endif %}
+  </nav>
+  {% if current_user %}
+  <form method="post" action="{{ url_for('logout') }}"><button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.35)">Logout · {{ current_user.display_name }}</button></form>
+  {% endif %}
+  <span class="llm-badge {{ 'on' if llm_provider else 'off' }}" title="Decisions are rule-based & explainable; LLM is used only for narratives / vision">
+    {{ 'LLM: ' ~ llm_provider if llm_provider else 'Rules engine · LLM off' }}
+  </span>
+</header>
+<main class="container">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% if not_found %}
+    <div class="card empty"><h2>Not found</h2><p>The claim or page you asked for does not exist.</p><a class="btn" href="{{ url_for('dashboard') }}">Back to tracker</a></div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">Prototype on synthetic data · Every AI recommendation requires human reviewer sign-off before final submission.</footer>
+{% if current_user %}
+<aside id="claimCopilot" class="copilot" data-session-key="{{ current_user.id }}-{{ current_user.role }}">
+  <button id="copilotToggle" class="copilot-toggle" type="button" aria-expanded="false">
+    <span>✚</span>
+    {% if current_user.role == 'reviewer' %}Reviewer Copilot
+    {% elif current_user.role == 'hospital' %}Hospital Assistant
+    {% else %}Claim Status Assistant{% endif %}
+  </button>
+  <div id="copilotPanel" class="copilot-panel" hidden>
+    <div class="copilot-head">
+      <b>{% if current_user.role == 'reviewer' %}Reviewer Copilot{% elif current_user.role == 'hospital' %}Hospital Assistant{% else %}Your Claim Assistant{% endif %}</b>
+      <button id="copilotClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="copilotMessages" class="copilot-messages">
+      <div class="copilot-message bot">{% if current_user.role == 'reviewer' %}Ask about your review queue, high-risk claims, or a specific claim.{% elif current_user.role == 'hospital' %}Ask about your hospital's claims, reviewer queries, required documents, or settlement.{% else %}Ask about your claim status, documents, or next step.{% endif %}</div>
+    </div>
+    <form id="copilotForm" data-url="{{ url_for('dashboard_ai_chat') }}">
+      {% if claim is defined %}<input type="hidden" name="claim_id" value="{{ claim.claim_id }}">{% endif %}
+      <input name="question" placeholder="{% if current_user.role == 'reviewer' %}Ask about the latest claim…{% elif current_user.role == 'hospital' %}Ask what to upload or do next…{% else %}Ask about your claim status…{% endif %}" required autocomplete="off">
+      <button type="submit" class="btn primary">Send</button>
+    </form>
+  </div>
+</aside>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

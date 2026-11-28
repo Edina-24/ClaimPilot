@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Policy & Guidelines{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Knowledge base</h1>
+<p class="muted">The exact policy clauses and clinical guideline rows the copilot cites. Every decision links back to these.</p></div></div>
+<div class="two">
+<section class="card">
+  <h2>{{ wording.product }}</h2>
+  <p class="muted small">{{ wording.insurer }} · {{ wording.version }}<br>{{ wording.note }}</p>
+  {% for c in wording.clauses %}
+    <div class="clause" id="clause-{{ c.id }}"><b>{{ c.id }} {{ c.title }}</b> <span class="tag cat">{{ c.section }}</span><p>{{ c.text }}</p></div>
+  {% endfor %}
+</section>
+<section class="card">
+  <h2>{{ guidelines.name }}</h2>
+  <p class="muted small">{{ guidelines.note }}</p>
+  <table class="grid compact">
+    <thead><tr><th>Code / Condition</th><th>LOS (days)</th><th>Reasonable cost</th><th>Implant ref.</th><th>Admission criteria looked for</th></tr></thead>
+    {% for g in guidelines.procedures %}
+    <tr><td><b>{{ g.code }}</b><br>{{ g.name }}<br><small class="muted">{{ g.guideline_ref }}</small></td><td>{{ g.los_min }}–{{ g.los_max }}</td>
+      <td>{{ g.cost_min|inr }}–{{ g.cost_max|inr }}</td><td>{{ g.implant_cap|inr if g.implant_cap else '-' }}</td>
+      <td><small>{{ g.necessity_indicators|join(', ') }}</small></td></tr>
+    {% endfor %}
+  </table>
+</section>
+</div>
+{% endblock %}

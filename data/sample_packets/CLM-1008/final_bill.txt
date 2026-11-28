@@ -1,0 +1,19 @@
+LOTUS CARE HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Lotus Care Hospital
+Hospital ID: HSP-1002
+Bill No: LCH-B-55388
+Patient Name: Neha Arora
+Policy No: DHS-23-100108
+Date of Admission: 21/11/2026
+Date of Discharge: 22/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Single AC | 1 x 4,800 | 4,800
+Surgeon Fees | - | 85,000
+Anaesthetist Fees | - | 15,000
+OT Charges | - | 22,000
+Pharmacy | - | 6,500
+-----------------------------------------------
+Grand Total: Rs. 133,300
+Authorised signatory, Billing Department

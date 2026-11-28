@@ -1,0 +1,9 @@
+DEMO GENERAL INSURANCE CO.
+HEALTH E-CARD
+Insured Name: Ananya Das
+Policy No: DHS-18-100113
+Plan: Demo Health Shield
+Sum Insured: Rs. 500,000
+Valid From: 01/11/2018
+Age: 45  Gender: F
+Cashless helpline: 1800-000-0000 (demo)

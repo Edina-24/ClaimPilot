@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: City Heart Institute
+Hospital ID: HSP-1006
+Patient Name: Gopal Krishnan
+Policy No: DHS-20-100116
+Age: 55
+Date of Admission: 22/11/2026
+Provisional Diagnosis: Acute inferior wall STEMI
+Proposed Line of Treatment: Primary PTCA with drug eluting stent to RCA
+Estimated Cost: Rs. 262,000
+Treating Doctor: Dr. Anil Rao (Interventional Cardiologist)

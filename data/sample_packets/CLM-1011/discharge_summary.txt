@@ -1,0 +1,17 @@
+ASTER VALLEY HOSPITAL
+DISCHARGE SUMMARY
+Hospital: Aster Valley Hospital
+Hospital ID: HSP-1005
+Patient Name: Lakshmi Menon
+Age / Sex: 67 / F
+Policy No: DHS-21-100111
+Date of Admission: 15/11/2026
+Date of Discharge: 20/11/2026
+Treating Doctor: Dr. Thomas Varghese (Physician)
+Chief Complaints: Fever, productive cough and breathlessness for 4 days. SpO2 89% on room air. CURB-65 score 2.
+Final Diagnosis: Community acquired pneumonia, right lower lobe
+Procedure Performed: IV antibiotics, oxygen therapy, nebulisation
+Investigations: Chest X-ray: right lower lobe consolidation. TLC 16,200. CRP 96 mg/L.
+Course in Hospital: IV piperacillin-tazobactam, oxygen weaned by day 3. Discharged stable on day 5.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

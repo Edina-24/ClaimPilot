@@ -1,0 +1,9 @@
+DEMO GENERAL INSURANCE CO.
+HEALTH E-CARD
+Insured Name: Arjun Singh
+Policy No: DHS-26-100103
+Plan: Demo Health Shield
+Sum Insured: Rs. 500,000
+Valid From: 20/01/2026
+Age: 41  Gender: M
+Cashless helpline: 1800-000-0000 (demo)

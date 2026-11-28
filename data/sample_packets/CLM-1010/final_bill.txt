@@ -1,0 +1,28 @@
+METRO ORTHO & TRAUMA CENTRE
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Metro Ortho & Trauma Centre
+Hospital ID: HSP-1004
+Bill No: MOT/26/7731
+Patient Name: Suresh Iyer
+Policy No: DHS-19-100110
+Date of Admission: 09/11/2026
+Date of Discharge: 14/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Single AC | 5 x 9,500 | 47,500
+Surgeon Fees | - | 75,000
+Anaesthetist Fees | - | 20,000
+OT Charges | - | 35,000
+Knee Implant (Premium Cemented Prosthesis) | - | 245,000
+Pharmacy & Medicines | - | 32,000
+Surgical Consumables | - | 28,000
+Physiotherapy | 5 x 1,500 | 7,500
+Investigations | - | 9,800
+Gloves & Masks | - | 3,500
+Admission Kit | - | 1,800
+Registration Charges | - | 1,000
+Documentation Charges | - | 750
+Physiotherapy | 5 x 1,500 | 7,500
+-----------------------------------------------
+Grand Total: Rs. 514,350
+Authorised signatory, Billing Department

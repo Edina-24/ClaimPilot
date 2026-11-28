@@ -1,0 +1,17 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+DISCHARGE SUMMARY
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Patient Name: Sneha Kulkarni
+Age / Sex: 36 / F
+Policy No: DHS-20-100107
+Date of Admission: 14/11/2026
+Date of Discharge: 17/11/2026
+Treating Doctor: Dr. A. Deshpande (Laparoscopic Surgeon)
+Chief Complaints: Reducible swelling right groin for 1 year, cough impulse positive.
+Final Diagnosis: Right inguinal hernia (direct)
+Procedure Performed: Laparoscopic TEP hernioplasty with mesh
+Investigations: USG inguinal region: right direct inguinal hernia with 2.1 cm defect.
+Course in Hospital: Laparoscopic TEP repair with 15x15 cm polypropylene mesh on 14/11/2026.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

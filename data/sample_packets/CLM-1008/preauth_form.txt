@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Lotus Care Hospital
+Hospital ID: HSP-1002
+Patient Name: Neha Arora
+Policy No: DHS-23-100108
+Age: 29
+Date of Admission: 21/11/2026
+Provisional Diagnosis: Dorsal nasal hump - cosmetic concern
+Proposed Line of Treatment: Cosmetic rhinoplasty (open approach)
+Estimated Cost: Rs. 120,000
+Treating Doctor: Dr. N. Bhat (Plastic Surgeon)

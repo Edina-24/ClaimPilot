@@ -1,0 +1,20 @@
+ASTER VALLEY HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Aster Valley Hospital
+Hospital ID: HSP-1005
+Bill No: AVH/IP/30655
+Patient Name: Lakshmi Menon
+Policy No: DHS-21-100111
+Date of Admission: 15/11/2026
+Date of Discharge: 20/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Single AC | 5 x 4,800 | 24,000
+Consultation | 5 x 1,200 | 6,000
+Pharmacy & Medicines | - | 28,500
+Investigations (Lab & Radiology) | - | 12,400
+Oxygen Charges | - | 4,500
+Nursing Charges | 5 x 1,000 | 5,000
+-----------------------------------------------
+Grand Total: Rs. 80,400
+Authorised signatory, Billing Department

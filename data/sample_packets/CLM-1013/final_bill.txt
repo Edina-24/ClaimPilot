@@ -1,0 +1,21 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Bill No: SUN/26/88160
+Patient Name: Ananya Das
+Policy No: DHS-18-100113
+Date of Admission: 19/11/2026
+Date of Discharge: 21/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Single AC | 2 x 4,500 | 9,000
+Surgeon Fees | - | 30,000
+Anaesthetist Fees | - | 9,000
+OT Charges | - | 15,000
+DJ Stent Implant | - | 6,500
+Pharmacy & Medicines | - | 10,200
+Investigations | - | 4,600
+-----------------------------------------------
+Grand Total: Rs. 94,300
+Authorised signatory, Billing Department

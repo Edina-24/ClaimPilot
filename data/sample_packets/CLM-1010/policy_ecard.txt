@@ -1,0 +1,9 @@
+DEMO GENERAL INSURANCE CO.
+HEALTH E-CARD
+Insured Name: Suresh Iyer
+Policy No: DHS-19-100110
+Plan: Demo Health Shield
+Sum Insured: Rs. 1,000,000
+Valid From: 01/07/2019
+Age: 63  Gender: M
+Cashless helpline: 1800-000-0000 (demo)

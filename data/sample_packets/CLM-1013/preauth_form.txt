@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Patient Name: Ananya Das
+Policy No: DHS-18-100113
+Age: 45
+Date of Admission: 19/11/2026
+Provisional Diagnosis: Left ureteric calculus 9 mm with hydronephrosis
+Proposed Line of Treatment: Left URSL with laser lithotripsy and DJ stenting
+Estimated Cost: Rs. 76,000
+Treating Doctor: Dr. K. Banerjee (Urologist)

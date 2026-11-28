@@ -1,0 +1,20 @@
+{% macro status_pill(s) -%}
+<span class="pill st-{{ s|lower|replace(' ', '-') }}">{{ s }}</span>
+{%- endmacro %}
+
+{% macro rec_pill(r, conf=None) -%}
+<span class="pill rec-{{ (r or '')|lower }}">{{ r or '-' }}{% if conf is not none %} · {{ conf|pct }}{% endif %}</span>
+{%- endmacro %}
+
+{% macro risk_bar(score, label=None) -%}
+<div class="risk"><div class="bar"><span class="{{ score|level }}" style="width: {{ ((score or 0) * 100)|round|int }}%"></span></div>
+<em class="{{ score|level }}">{{ label or (score|level|capitalize) }} {{ score|pct }}</em></div>
+{%- endmacro %}
+
+{% macro check_icon(st) -%}
+<span class="chk chk-{{ st }}">{{ {'pass':'✓','fail':'✕','warn':'!'}[st] }}</span>
+{%- endmacro %}
+
+{% macro clause_cite(c) -%}
+<details class="cite"><summary>Clause {{ c.id }} · {{ c.title }}</summary><blockquote>{{ c.text }}</blockquote></details>
+{%- endmacro %}

@@ -1,0 +1,3 @@
+IDENTITY PROOF (Photo ID - masked)
+Name: Harry Potter
+ID Type: Aadhaar (masked)  XXXX XXXX 0101

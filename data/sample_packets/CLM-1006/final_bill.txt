@@ -1,0 +1,19 @@
+ASTER VALLEY HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Aster Valley Hospital
+Hospital ID: HSP-1005
+Bill No: AVH/IP/30981
+Patient Name: Mohammed Iqbal
+Policy No: DHS-23-100106
+Date of Admission: 20/11/2026
+Date of Discharge: 24/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Semi Private | 4 x 3,200 | 12,800
+Consultation | 4 x 1,000 | 4,000
+Pharmacy | - | 16,800
+Lab Investigations | - | 8,900
+Nursing Charges | 4 x 800 | 3,200
+-----------------------------------------------
+Grand Total: Rs. 45,700
+Authorised signatory, Billing Department

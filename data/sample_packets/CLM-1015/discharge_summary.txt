@@ -1,0 +1,17 @@
+METRO ORTHO & TRAUMA CENTRE
+DISCHARGE SUMMARY
+Hospital: Metro Ortho & Trauma Centre
+Hospital ID: HSP-1004
+Patient Name: Farhan Sheikh
+Age / Sex: 26 / M
+Policy No: DHS-26-100115
+Date of Admission: 15/11/2026
+Date of Discharge: 20/11/2026
+Treating Doctor: Dr. V. Shetty (Orthopaedic Surgeon)
+Chief Complaints: Road traffic accident (two-wheeler skid) on 15/11/2026. Pain and deformity left thigh.
+Final Diagnosis: Closed displaced fracture shaft of left femur following road traffic accident
+Procedure Performed: Closed reduction and intramedullary interlocking nailing, left femur
+Investigations: X-ray left femur: displaced mid-shaft transverse fracture.
+Course in Hospital: IM nailing under spinal anaesthesia on 16/11/2026. Mobilised non-weight bearing.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

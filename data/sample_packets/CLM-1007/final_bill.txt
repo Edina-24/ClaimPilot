@@ -1,0 +1,22 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Bill No: SUN/26/88019
+Patient Name: Sneha Kulkarni
+Policy No: DHS-20-100107
+Date of Admission: 14/11/2026
+Date of Discharge: 17/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Deluxe Room | 3 x 6,500 | 19,500
+Surgeon Fees | - | 30,000
+Anaesthetist Fees | - | 9,000
+OT Charges | - | 16,000
+Mesh Implant | - | 14,000
+Pharmacy & Medicines | - | 9,500
+Investigations | - | 5,200
+Nursing Charges | 3 x 1,200 | 3,600
+-----------------------------------------------
+Grand Total: Rs. 106,800
+Authorised signatory, Billing Department

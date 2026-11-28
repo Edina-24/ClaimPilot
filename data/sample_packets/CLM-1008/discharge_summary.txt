@@ -1,0 +1,17 @@
+LOTUS CARE HOSPITAL
+DISCHARGE SUMMARY
+Hospital: Lotus Care Hospital
+Hospital ID: HSP-1002
+Patient Name: Neha Arora
+Age / Sex: 29 / F
+Policy No: DHS-23-100108
+Date of Admission: 21/11/2026
+Date of Discharge: 22/11/2026
+Treating Doctor: Dr. N. Bhat (Plastic Surgeon)
+Chief Complaints: Patient desires aesthetic correction of nasal hump. No breathing difficulty. No history of trauma.
+Final Diagnosis: Dorsal nasal hump - cosmetic concern
+Procedure Performed: Cosmetic rhinoplasty (open approach)
+Investigations: Pre-anaesthetic work-up within normal limits.
+Course in Hospital: Open rhinoplasty with hump reduction done electively at patient request.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

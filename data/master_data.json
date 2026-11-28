@@ -1,0 +1,28 @@
+{
+  "hospitals": [
+    {"hospital_id": "HSP-1001", "name": "Sunrise Multispeciality Hospital", "city": "Pune", "network": 1, "tier": "Tier-1"},
+    {"hospital_id": "HSP-1002", "name": "Lotus Care Hospital", "city": "Bengaluru", "network": 1, "tier": "Tier-1"},
+    {"hospital_id": "HSP-1003", "name": "GreenLeaf Eye Centre", "city": "Chennai", "network": 1, "tier": "Tier-2"},
+    {"hospital_id": "HSP-1004", "name": "Metro Ortho & Trauma Centre", "city": "Mumbai", "network": 1, "tier": "Tier-1"},
+    {"hospital_id": "HSP-1005", "name": "Aster Valley Hospital", "city": "Kochi", "network": 1, "tier": "Tier-2"},
+    {"hospital_id": "HSP-1006", "name": "City Heart Institute", "city": "Hyderabad", "network": 1, "tier": "Tier-1"},
+    {"hospital_id": "HSP-2001", "name": "Shanti Nursing Home", "city": "Nashik", "network": 0, "tier": "Tier-3"}
+  ],
+  "policies": [
+    {"policy_no": "DHS-24-100101", "holder_name": "Rahul Mehta", "insured_name": "Rahul Mehta", "age": 34, "gender": "M", "sum_insured": 500000, "used_amount": 0, "start_date": "2023-04-01", "end_date": "2027-03-31", "plan": "Health Shield Silver", "pre_existing": "", "phone": "98XXXX1101"},
+    {"policy_no": "DHS-21-100102", "holder_name": "Priya Nair", "insured_name": "Priya Nair", "age": 58, "gender": "F", "sum_insured": 300000, "used_amount": 0, "start_date": "2021-06-15", "end_date": "2027-06-14", "plan": "Health Shield Classic", "pre_existing": "Hypothyroidism", "phone": "98XXXX1102"},
+    {"policy_no": "DHS-26-100103", "holder_name": "Arjun Singh", "insured_name": "Arjun Singh", "age": 41, "gender": "M", "sum_insured": 500000, "used_amount": 0, "start_date": "2026-01-20", "end_date": "2027-01-19", "plan": "Health Shield Silver", "pre_existing": "", "phone": "98XXXX1103"},
+    {"policy_no": "DHS-22-100104", "holder_name": "Kavya Reddy", "insured_name": "Kavya Reddy", "age": 27, "gender": "F", "sum_insured": 300000, "used_amount": 0, "start_date": "2022-08-01", "end_date": "2027-07-31", "plan": "Health Shield Classic", "pre_existing": "", "phone": "98XXXX1104"},
+    {"policy_no": "DHS-23-100106", "holder_name": "Mohammed Iqbal", "insured_name": "Mohammed Iqbal", "age": 49, "gender": "M", "sum_insured": 400000, "used_amount": 0, "start_date": "2023-02-10", "end_date": "2027-02-09", "plan": "Health Shield Silver", "pre_existing": "Type 2 Diabetes", "phone": "98XXXX1106"},
+    {"policy_no": "DHS-20-100107", "holder_name": "Sneha Kulkarni", "insured_name": "Sneha Kulkarni", "age": 36, "gender": "F", "sum_insured": 200000, "used_amount": 0, "start_date": "2020-05-01", "end_date": "2027-04-30", "plan": "Health Shield Basic", "pre_existing": "", "phone": "98XXXX1107"},
+    {"policy_no": "DHS-23-100108", "holder_name": "Neha Arora", "insured_name": "Neha Arora", "age": 29, "gender": "F", "sum_insured": 500000, "used_amount": 0, "start_date": "2023-09-01", "end_date": "2027-08-31", "plan": "Health Shield Silver", "pre_existing": "", "phone": "98XXXX1108"},
+    {"policy_no": "DHS-22-100109", "holder_name": "Ramesh Patil", "insured_name": "Ramesh Patil", "age": 52, "gender": "M", "sum_insured": 300000, "used_amount": 0, "start_date": "2022-03-15", "end_date": "2027-03-14", "plan": "Health Shield Classic", "pre_existing": "Hypertension", "phone": "98XXXX1109"},
+    {"policy_no": "DHS-19-100110", "holder_name": "Suresh Iyer", "insured_name": "Suresh Iyer", "age": 63, "gender": "M", "sum_insured": 1000000, "used_amount": 0, "start_date": "2019-07-01", "end_date": "2027-06-30", "plan": "Health Shield Gold", "pre_existing": "Hypertension", "phone": "98XXXX1110"},
+    {"policy_no": "DHS-21-100111", "holder_name": "Lakshmi Menon", "insured_name": "Lakshmi Menon", "age": 67, "gender": "F", "sum_insured": 500000, "used_amount": 0, "start_date": "2021-01-05", "end_date": "2027-01-04", "plan": "Health Shield Senior", "pre_existing": "Type 2 Diabetes", "phone": "98XXXX1111"},
+    {"policy_no": "DHS-24-100112", "holder_name": "Vikram Joshi", "insured_name": "Vikram Joshi", "age": 31, "gender": "M", "sum_insured": 300000, "used_amount": 0, "start_date": "2024-02-01", "end_date": "2027-01-31", "plan": "Health Shield Classic", "pre_existing": "", "phone": "98XXXX1112"},
+    {"policy_no": "DHS-18-100113", "holder_name": "Ananya Das", "insured_name": "Ananya Das", "age": 45, "gender": "F", "sum_insured": 500000, "used_amount": 0, "start_date": "2018-11-01", "end_date": "2027-10-31", "plan": "Health Shield Silver", "pre_existing": "", "phone": "98XXXX1113"},
+    {"policy_no": "DHS-22-100114", "holder_name": "Deepak Verma", "insured_name": "Deepak Verma", "age": 38, "gender": "M", "sum_insured": 300000, "used_amount": 0, "start_date": "2022-12-01", "end_date": "2027-11-30", "plan": "Health Shield Classic", "pre_existing": "", "phone": "98XXXX1114"},
+    {"policy_no": "DHS-26-100115", "holder_name": "Farhan Sheikh", "insured_name": "Farhan Sheikh", "age": 26, "gender": "M", "sum_insured": 500000, "used_amount": 0, "start_date": "2026-11-01", "end_date": "2027-10-31", "plan": "Health Shield Silver", "pre_existing": "", "phone": "98XXXX1115"},
+    {"policy_no": "DHS-20-100116", "holder_name": "Gopal Krishnan", "insured_name": "Gopal Krishnan", "age": 55, "gender": "M", "sum_insured": 300000, "used_amount": 120000, "start_date": "2020-09-01", "end_date": "2027-08-31", "plan": "Health Shield Classic", "pre_existing": "Type 2 Diabetes", "phone": "98XXXX1116"}
+  ]
+}

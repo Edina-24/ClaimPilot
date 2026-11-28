@@ -1,0 +1,114 @@
+[
+  {
+    "claim_id": "CLM-1001",
+    "policy_no": "DHS-24-100101",
+    "hospital_id": "HSP-1001",
+    "hours_ago": 1.5,
+    "scenario": "Clean claim - expected approve"
+  },
+  {
+    "claim_id": "CLM-1002",
+    "policy_no": "DHS-21-100102",
+    "hospital_id": "HSP-1003",
+    "hours_ago": 4.0,
+    "scenario": "Cataract sub-limit 40,000 applies"
+  },
+  {
+    "claim_id": "CLM-1003",
+    "policy_no": "DHS-26-100103",
+    "hospital_id": "HSP-1001",
+    "hours_ago": 20.0,
+    "scenario": "24-month specified-disease waiting period - expected reject"
+  },
+  {
+    "claim_id": "CLM-1004",
+    "policy_no": "DHS-22-100104",
+    "hospital_id": "HSP-1002",
+    "hours_ago": 26.0,
+    "scenario": "LOS 9 days vs guideline max 6 - query"
+  },
+  {
+    "claim_id": "CLM-1005",
+    "policy_no": "DHS-24-100101",
+    "hospital_id": "HSP-1001",
+    "hours_ago": 0.8,
+    "scenario": "Duplicate of CLM-1001 (same bill number) - fraud flag"
+  },
+  {
+    "claim_id": "CLM-1006",
+    "policy_no": "DHS-23-100106",
+    "hospital_id": "HSP-1005",
+    "hours_ago": 6.0,
+    "scenario": "Discharge summary and investigation report missing"
+  },
+  {
+    "claim_id": "CLM-1007",
+    "policy_no": "DHS-20-100107",
+    "hospital_id": "HSP-1001",
+    "hours_ago": 3.0,
+    "scenario": "Room rent above 1% of SI - proportionate deduction"
+  },
+  {
+    "claim_id": "CLM-1008",
+    "policy_no": "DHS-23-100108",
+    "hospital_id": "HSP-1002",
+    "hours_ago": 9.0,
+    "scenario": "Cosmetic exclusion - expected reject"
+  },
+  {
+    "claim_id": "CLM-1009",
+    "policy_no": "DHS-22-100109",
+    "hospital_id": "HSP-2001",
+    "hours_ago": 12.0,
+    "scenario": "Non-network hospital - cashless not admissible"
+  },
+  {
+    "claim_id": "CLM-1010",
+    "policy_no": "DHS-19-100110",
+    "hospital_id": "HSP-1004",
+    "hours_ago": 30.0,
+    "scenario": "Inflated implant, padding, duplicate line, senior co-pay"
+  },
+  {
+    "claim_id": "CLM-1011",
+    "policy_no": "DHS-21-100111",
+    "hospital_id": "HSP-1005",
+    "hours_ago": 2.0,
+    "scenario": "Senior citizen co-pay 10% - approve"
+  },
+  {
+    "claim_id": "CLM-1012",
+    "policy_no": "DHS-24-100112",
+    "hospital_id": "HSP-1002",
+    "hours_ago": 5.0,
+    "scenario": "Medical necessity not documented - query"
+  },
+  {
+    "claim_id": "CLM-1013",
+    "policy_no": "DHS-18-100113",
+    "hospital_id": "HSP-1001",
+    "hours_ago": 8.0,
+    "scenario": "Bill total does not match line items"
+  },
+  {
+    "claim_id": "CLM-1014",
+    "policy_no": "DHS-22-100114",
+    "hospital_id": "HSP-1005",
+    "hours_ago": 14.0,
+    "scenario": "Name & date mismatch on bill"
+  },
+  {
+    "claim_id": "CLM-1015",
+    "policy_no": "DHS-26-100115",
+    "hospital_id": "HSP-1004",
+    "hours_ago": 2.5,
+    "scenario": "Accident within 30 days - waiting period exempt"
+  },
+  {
+    "claim_id": "CLM-1016",
+    "policy_no": "DHS-20-100116",
+    "hospital_id": "HSP-1006",
+    "hours_ago": 1.0,
+    "scenario": "Claim exceeds available sum insured"
+  }
+]

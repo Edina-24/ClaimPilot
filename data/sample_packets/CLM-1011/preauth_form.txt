@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Aster Valley Hospital
+Hospital ID: HSP-1005
+Patient Name: Lakshmi Menon
+Policy No: DHS-21-100111
+Age: 67
+Date of Admission: 15/11/2026
+Provisional Diagnosis: Community acquired pneumonia, right lower lobe
+Proposed Line of Treatment: IV antibiotics, oxygen therapy, nebulisation
+Estimated Cost: Rs. 72,000
+Treating Doctor: Dr. Thomas Varghese (Physician)

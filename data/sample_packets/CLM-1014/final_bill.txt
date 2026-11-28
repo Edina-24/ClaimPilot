@@ -1,0 +1,13 @@
+Aster Valley Hospital
+Hospital Bill / Invoice
+Invoice # AVH/IP/30702
+Pt. Name: Dipak Sharma
+Policy #: DHS-22-100114
+DOA: 15/11/2026   DOD: 20/11/2026
+Description | Qty | Amt
+Room Charges - Semi Private | 4 days @ 2800 | 11200
+Consultation | 4 days @ 1000 | 4000
+Pharmacy | - | 14500
+Lab Investigations | - | 7800
+Nursing Charges | 4 days @ 800 | 3200
+Net Payable: INR 40700

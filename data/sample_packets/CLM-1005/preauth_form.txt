@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Patient Name: Rahul Mehta
+Policy No: DHS-24-100101
+Age: 34
+Date of Admission: 10/11/2026
+Provisional Diagnosis: Acute appendicitis
+Proposed Line of Treatment: Laparoscopic appendectomy
+Estimated Cost: Rs. 89,000
+Treating Doctor: Dr. S. Kulkarni (General Surgeon)

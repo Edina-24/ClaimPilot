@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Patient Name: Arjun Singh
+Policy No: DHS-26-100103
+Age: 41
+Date of Admission: 05/11/2026
+Provisional Diagnosis: Symptomatic cholelithiasis with chronic cholecystitis
+Proposed Line of Treatment: Laparoscopic cholecystectomy
+Estimated Cost: Rs. 95,000
+Treating Doctor: Dr. S. Kulkarni (General Surgeon)

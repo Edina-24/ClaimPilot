@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Patient claim status{% endblock %}
+{% block content %}
+<div class="patient-wrap">
+  <div class="card pcard">
+    <h1>Check your claim status</h1>
+    <p class="muted">Enter the claim ID shared by the hospital insurance desk (e.g. CLM-1006).</p>
+    <form method="get" class="lookup">
+      <input name="claim_id" placeholder="CLM-XXXX" required pattern="[A-Za-z]{3}-\d{3,6}">
+      <button class="btn primary">Check status</button>
+    </form>
+  </div>
+  {% if claims is defined %}
+  <div class="card">
+    <h2>My claims</h2>
+    {% for c in claims %}
+      <div class="pbox">
+        <span>{{ c.claim_id }} · {{ c.status }}</span>
+        <b>{{ c.hospital_name or c.hospital_id }}</b>
+        <div class="small">{{ c.journey.pending_action }}</div>
+        <a class="btn" href="{{ url_for('patient_view', claim_id=c.claim_id) }}">View journey</a>
+      </div>
+    {% else %}
+      <p class="muted">No claims are associated with this patient account.</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

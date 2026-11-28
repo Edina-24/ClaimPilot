@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import rec_pill %}
+{% block title %}Audit Trail{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Audit trail</h1>
+<p class="muted">Every reviewer action (from the <code>review_actions</code> table) and every system event, with the AI recommendation at the time of decision.</p></div></div>
+<section class="tiles">
+  <div class="tile"><span>Reviewer actions</span><b>{{ actions|length }}</b></div>
+  <div class="tile warn"><span>AI overrides</span><b>{{ overrides }}</b></div>
+  <div class="tile good"><span>AI agreement rate</span><b>{{ ((1 - overrides / actions|length) * 100)|round|int if actions else 0 }}%</b></div>
+</section>
+<section class="card flush">
+  <h2 class="pad">review_actions</h2>
+  <table class="grid compact">
+    <thead><tr><th>#</th><th>When</th><th>Claim</th><th>Action</th><th>Reviewer</th><th>Status change</th><th>AI recommendation</th><th>Amount</th><th>Comments / queries</th></tr></thead>
+    {% for r in actions %}
+    <tr><td>{{ r.id }}</td><td><small>{{ r.created_at|dt }}</small></td><td><a href="{{ url_for('claim_detail', claim_id=r.claim_id) }}">{{ r.claim_id }}</a></td>
+      <td>{{ rec_pill(r.action) }}{% if r.overrode_ai %} <span class="tag warn">override</span>{% endif %}</td><td>{{ r.reviewer }}</td>
+      <td><small>{{ r.previous_status }} → {{ r.new_status }}</small></td><td><small>{{ r.ai_recommendation }} ({{ r.ai_confidence|pct }})</small></td>
+      <td class="num">{{ r.approved_amount|inr if r.approved_amount else '-' }}</td>
+      <td><small>{{ r.comments }}{% for q in r.query_items|fromjson %}<br>• {{ q }}{% endfor %}</small></td></tr>
+    {% else %}<tr><td colspan="9" class="empty">No actions yet.</td></tr>{% endfor %}
+  </table>
+</section>
+<section class="card">
+  <h2>System event log <small class="muted">(latest 300)</small></h2>
+  <ul class="timeline">
+    {% for l in logs %}<li><small>{{ l.created_at|dt }} · <a href="{{ url_for('claim_detail', claim_id=l.claim_id) }}">{{ l.claim_id }}</a> · <b>{{ l.actor }}</b></small><div><b>{{ l.event }}</b> — {{ l.details }}</div></li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

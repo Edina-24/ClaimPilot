@@ -1,0 +1,9 @@
+DEMO GENERAL INSURANCE CO.
+HEALTH E-CARD
+Insured Name: Rahul Mehta
+Policy No: DHS-24-100101
+Plan: Demo Health Shield
+Sum Insured: Rs. 500,000
+Valid From: 01/04/2023
+Age: 34  Gender: M
+Cashless helpline: 1800-000-0000 (demo)

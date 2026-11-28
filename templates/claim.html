@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_pill, rec_pill, risk_bar, check_icon, clause_cite %}
+{% block title %}{{ claim.claim_id }}{% endblock %}
+{% block content %}
+{% set rec = a.recommendation %}
+{% set pay = a.coverage.payable %}
+{% set j = claim.journey %}
+<div class="page-head">
+  <div>
+    <p class="crumb"><a href="{{ url_for('dashboard') }}">Tracker</a> / {{ claim.claim_id }}</p>
+    <h1>{{ claim.claim_id }} · {{ claim.patient_name }} {{ status_pill(claim.status) }}</h1>
+    <p class="muted">{{ claim.hospital_name or 'Unknown hospital' }} ({{ claim.hospital_id }})
+      {% if claim.network == 0 %}<span class="tag bad">Non-network</span>{% elif claim.network == 1 %}<span class="tag good">Network</span>{% endif %}
+      · Policy {{ claim.policy_no }} · Bill {{ claim.bill_no or '-' }} · {{ claim.claim_type }}</p>
+  </div>
+  <div class="actions">
+    {% if current_user.role == 'patient' %}
+    <a class="btn ghost" href="{{ url_for('patient_view', claim_id=claim.claim_id) }}">Patient view</a>
+    {% endif %}
+    {% if current_user.role == 'reviewer' %}
+    <a class="btn ghost" href="{{ url_for('api_claim', claim_id=claim.claim_id) }}" target="_blank">JSON</a>
+    <form method="post" action="{{ url_for('claim_reanalyze', claim_id=claim.claim_id) }}"><button class="btn ghost">Re-run AI</button></form>
+    <a class="btn primary" href="#decision">Go to decision ↓</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Journey -->
+<section class="card">
+  <h2>Claim journey</h2>
+  <ol class="journey">
+    {% for s in j.stages %}<li class="{{ s.state }}"><b>{{ s.name }}</b><small>{{ s.owner }}</small></li>{% endfor %}
+  </ol>
+  <div class="jinfo">
+    <div><span>Current owner</span><b>{{ j.owner }}</b></div>
+    <div><span>Pending action</span><b>{{ j.pending_action }}</b></div>
+    <div class="{{ 'bad' if j.sla_breached }}"><span>Delay reason</span><b>{{ j.delay_reason }}</b></div>
+    <div><span>Time in stage / open</span><b>{{ j.hours_in_stage }}h / {{ j.hours_open }}h{% if j.sla_hours %} (SLA {{ j.sla_hours }}h){% endif %}</b></div>
+  </div>
+</section>
+
+{% if current_user.role == 'reviewer' %}
+<section class="card">
+  <h2>AI reviewer copilot <span class="tag">read-only · evidence-grounded</span></h2>
+  <div class="chips">
+    <button class="chip ai-prompt" type="button" data-question="Summarize this claim and the main verification needs">Summarize claim</button>
+    <button class="chip ai-prompt" type="button" data-question="Why is this claim flagged and what should I verify?">Explain flags</button>
+    <button class="chip ai-prompt" type="button" data-question="Which billing items are unusual and which clause applies?">Billing anomaly</button>
+    <button class="chip ai-prompt" type="button" data-question="Does the hospitalization duration align with the guideline?">Clinical / LOS</button>
+    <button class="chip ai-prompt" type="button" data-question="Explain the fraud and delay risk factors from the actual system flags">Risk factors</button>
+  </div>
+  <form id="reviewerAiForm" data-url="{{ url_for('reviewer_ai_chat', claim_id=claim.claim_id) }}">
+    <label>Ask about this claim
+      <input id="reviewerAiQuestion" name="question" placeholder="What documents or policy clause should I verify?" required>
+    </label>
+    <button class="btn primary" type="submit">Ask copilot</button>
+  </form>
+  <pre id="reviewerAiOut" class="brief" hidden></pre>
+  <div id="reviewerAiClauses" class="small"></div>
+  <button class="btn ghost" id="policyAiBtn" data-url="{{ url_for('policy_ai_assistant', claim_id=claim.claim_id) }}">Explain policy coverage and evidence</button>
+  <pre id="policyAiOut" class="brief" hidden></pre>
+</section>
+{% endif %}
+
+{% if current_user.role == 'reviewer' %}
+<div class="two">
+  <!-- Recommendation -->
+  <section class="card rec-card rec-{{ rec.decision|lower }}">
+    <div class="rec-head">
+      <div><span class="muted">AI recommendation</span><h2>{{ rec.decision }}</h2></div>
+      <div class="conf"><svg viewBox="0 0 36 36"><path class="bg" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32"/>
+        <path class="fg" stroke-dasharray="{{ (rec.confidence*100)|round|int }},100" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32"/></svg>
+        <b>{{ rec.confidence|pct }}</b><small>confidence</small></div>
+    </div>
+    {% if rec.ambiguous %}<p class="flash warn">Ambiguous case — routed to a human reviewer for judgement before any final submission.</p>
+    {% else %}<p class="muted small">Human sign-off required before final submission (reviewer-in-the-loop).</p>{% endif %}
+    <ul class="reasons">
+      {% for r in rec.reasons %}
+        <li class="{{ r.kind }}"><span class="dot"></span><div>{{ r.text }}<br><code>{{ r.cite }}</code></div></li>
+      {% endfor %}
+    </ul>
+    <button class="btn ghost" id="briefBtn" data-url="{{ url_for('claim_brief', claim_id=claim.claim_id) }}">Generate LLM reviewer brief</button>
+    <pre id="briefOut" class="brief" hidden></pre>
+  </section>
+
+  <!-- Risk -->
+  <section class="card">
+    <h2>Risk assessment</h2>
+    <div class="riskbox">
+      <h3>Fraud risk {{ risk_bar(a.fraud.score, a.fraud.level) }}</h3>
+      <ul class="factors">{% for f in a.fraud.factors %}<li><b>+{{ f.points }}</b> {{ f.text }}</li>{% else %}<li class="muted">No fraud indicators detected.</li>{% endfor %}</ul>
+    </div>
+    <div class="riskbox">
+      <h3>Delay risk {{ risk_bar(a.delay.score, a.delay.level) }}</h3>
+      <ul class="factors">{% for f in a.delay.factors %}<li><b>+{{ f.points }}</b> {{ f.text }}</li>{% else %}<li class="muted">No delay drivers - eligible for fast-track.</li>{% endfor %}</ul>
+    </div>
+    <p class="muted small">Extraction confidence: {{ a.extraction_confidence|pct }} · Guideline match: {{ a.clinical.match_confidence|pct }}</p>
+  </section>
+</div>
+{% endif %}
+
+<!-- Payable -->
+{% if current_user.role == 'reviewer' %}
+{% if pay %}
+<section class="card">
+  <h2>Admissible amount computation</h2>
+  <table class="grid compact">
+    <tr><td>Total claimed (bill)</td><td class="num"><b>{{ pay.claimed|inr }}</b></td><td></td></tr>
+    {% for d in pay.deductions %}
+    <tr class="ded"><td>− {{ d.label }}</td><td class="num">{{ d.amount|inr }}</td><td>{{ clause_cite(CLAUSES[d.clause]) }}</td></tr>
+    {% endfor %}
+    <tr class="total"><td>AI-computed payable by insurer</td><td class="num">{{ pay.payable|inr }}</td><td>Available SI {{ pay.available_si|inr }} · room limit {{ pay.room_limit|inr }}/day</td></tr>
+    <tr><td>Patient share (deductions)</td><td class="num">{{ pay.patient_share|inr }}</td><td></td></tr>
+    {% if claim.status in ('Approved','Settled') %}<tr class="total good"><td>Reviewer-approved amount</td><td class="num">{{ claim.payable_amount|inr }}</td><td></td></tr>{% endif %}
+  </table>
+</section>
+{% endif %}
+
+<!-- Coverage -->
+<section class="card">
+  <h2>Policy coverage checks <small class="muted">({{ a.coverage.checks|length }} rules, each citing its clause)</small></h2>
+  <table class="grid compact">
+    <thead><tr><th></th><th>Rule</th><th>Finding</th><th>Policy citation</th></tr></thead>
+    {% for c in a.coverage.checks %}
+    <tr><td>{{ check_icon(c.status) }}</td><td><b>{{ c.rule }}</b></td><td>{{ c.detail }}</td><td>{{ clause_cite(c.clause) }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+<div class="two">
+  <section class="card">
+    <h2>Medical necessity &amp; length of stay</h2>
+    {% if a.clinical.guideline %}
+    <p class="small"><b>{{ a.clinical.guideline.name }}</b> ({{ a.clinical.guideline.code }}) · LOS range {{ a.clinical.guideline.los_min }}–{{ a.clinical.guideline.los_max }} days ·
+      reasonable cost {{ a.clinical.guideline.cost_min|inr }}–{{ a.clinical.guideline.cost_max|inr }} · actual LOS <b>{{ a.clinical.los if a.clinical.los is not none else '-' }}</b> day(s)</p>
+    {% endif %}
+    <ul class="checks">
+      {% for c in a.clinical.checks %}<li>{{ check_icon(c.status) }}<div><b>{{ c.name }}</b> — {{ c.detail }}<br><code>{{ c.ref }}</code></div></li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Billing audit &amp; completeness</h2>
+    <h3>Missing documents</h3>
+    {% if a.missing_docs %}<ul class="missing">{% for m in a.missing_docs %}<li>✕ {{ DOC_LABELS[m] }} <code>Clause 7.1</code></li>{% endfor %}</ul>
+    {% else %}<p class="okline">✓ All mandatory documents received (Clause 7.1)</p>{% endif %}
+    <h3>Anomalies</h3>
+    <ul class="findings">
+      {% for b in a.billing %}<li class="sev-{{ b.severity }}"><span class="tag">{{ b.severity }}</span> {{ b.detail }}{% if b.clause %} <code>Clause {{ b.clause }}</code>{% endif %}</li>
+      {% else %}<li class="okline">✓ No billing anomalies detected.</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endif %}
+
+{% if current_user.role == 'reviewer' and conflicts %}
+<section class="card">
+  <h2>Document reconciliation <span class="tag warn">human verification required</span></h2>
+  {% for conflict in conflicts %}
+    <h3>{{ conflict.field|replace('_',' ')|title }}</h3>
+    {% for item in conflict.values %}
+      {% for source in item.sources %}
+      <div class="pbox">
+        <span>{{ source.source_document }} · Page {{ source.page_number or 'n/a' }} · {{ source.method }}</span>
+        <b>{{ item.value }}</b>
+        {% if source.evidence_snippet %}<div class="small muted">Evidence: {{ source.evidence_snippet }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    {% endfor %}
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Itemised bill <small class="muted">(parsed from final bill)</small></h2>
+  {% set items = ex.fields.line_items.value if ex.fields and ex.fields.line_items else [] %}
+  <table class="grid compact">
+    <thead><tr><th>Description</th><th>Category</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+    {% for i in items %}<tr class="{{ 'ded' if i.category=='non_payable' }}"><td>{{ i.description }}</td><td><span class="tag cat">{{ i.category|replace('_',' ') }}</span></td>
+      <td class="num">{{ i.qty }}</td><td class="num">{{ i.rate|inr }}</td><td class="num">{{ i.amount|inr }}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">No itemised bill available.</td></tr>{% endfor %}
+  </table>
+</section>
+
+<div class="two">
+  <section class="card">
+    <h2>Extracted fields</h2>
+    <table class="grid compact">
+      <thead><tr><th>Field</th><th>Value</th><th>Source</th><th class="num">Conf.</th></tr></thead>
+      {% for k, v in (ex.fields or {}).items() if k != 'line_items' %}
+      <tr><td>{{ k|replace('_',' ')|capitalize }}</td><td>{{ v.value }}</td><td><small>{{ DOC_LABELS.get(v.source, v.source) }}</small></td>
+        <td class="num"><span class="cf {{ 'low' if v.confidence < 0.8 }}">{{ v.confidence|pct }}</span></td></tr>
+      {% endfor %}
+    </table>
+    {% if current_user.role == 'reviewer' and evidence %}
+    <h3>AI / OCR evidence verification</h3>
+    {% for field_name, rows in evidence.items() %}
+      {% for r in rows if r.method == 'ai' %}
+      <form method="post" action="{{ url_for('verify_field_evidence', evidence_id=r.id) }}" class="pbox">
+        <span>{{ r.field_name|replace('_',' ')|title }} · {{ r.source_document }} · Page {{ r.page_number or 'n/a' }}</span>
+        <b>Extracted: {{ r.value }}</b>
+        {% if r.evidence_snippet %}<div class="small muted">{{ r.evidence_snippet }}</div>{% endif %}
+        <label>Verified/corrected value<input name="verified_value" value="{{ r.verified_value or '' }}" placeholder="Leave blank to mark human-reviewed"></label>
+        <input name="reviewer_notes" placeholder="Reviewer notes">
+        <button class="btn ghost">Verify or correct</button>
+        <span class="tag {{ 'good' if r.verification_status=='verified' else 'warn' }}">{{ r.verification_status }}</span>
+      </form>
+      {% endfor %}
+    {% endfor %}
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Documents in packet ({{ docs|length }})</h2>
+    <ul class="doclist">
+      {% for d in docs %}<li><a href="{{ url_for('document_view', doc_id=d.id) }}">{{ d.filename }}</a>
+        <span class="tag cat">{{ DOC_LABELS[d.doc_type] }}</span> <span class="cf {{ 'low' if d.confidence < 0.8 }}">{{ d.confidence|pct }}</span></li>{% endfor %}
+    </ul>
+    {% if claim.status not in ('Rejected','Settled') %}
+    {% if current_user.role in ('hospital','reviewer') %}
+    <form class="upload" method="post" enctype="multipart/form-data" action="{{ url_for('claim_upload', claim_id=claim.claim_id) }}">
+      <h3>Hospital: add / respond with documents</h3>
+      <input type="file" name="files" multiple accept=".txt,.pdf,.png,.jpg,.jpeg,.webp">
+      <textarea name="pasted_text" rows="3" placeholder="…or paste document text (e.g. a discharge summary)"></textarea>
+      <button class="btn">Upload &amp; re-analyse</button>
+    </form>
+    {% endif %}
+    {% endif %}
+    {% if current_user.role == 'hospital' and claim.status == 'Query Raised' %}
+    <div class="upload">
+      <h3>Explain reviewer query</h3>
+      <button class="btn" id="hospitalQueryBtn" data-url="{{ url_for('hospital_query_assistant', claim_id=claim.claim_id) }}">Explain what to provide</button>
+      <pre id="hospitalQueryOut" class="brief" hidden></pre>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<!-- Decision -->
+{% if current_user.role == 'reviewer' %}
+<section class="card decision" id="decision">
+  <h2>Reviewer decision</h2>
+  {% if claim.status in ('Rejected','Settled') %}
+    <p class="muted">This claim is closed ({{ claim.status }}). See action history below.</p>
+  {% else %}
+  <form method="post" action="{{ url_for('claim_action', claim_id=claim.claim_id) }}" id="actionForm">
+    <div class="formrow">
+      <label>Reviewer name / role<input name="reviewer" required placeholder="e.g. Dr. Anita Sharma (Medical Reviewer)" value="{{ request.args.get('reviewer','') }}"></label>
+      {% if claim.status != 'Approved' %}
+      <label>Approved amount (₹)<input name="approved_amount" type="number" min="0" step="1" value="{{ pay.payable if pay else '' }}"></label>
+      {% endif %}
+    </div>
+    {% if claim.status != 'Approved' %}
+    <fieldset class="qitems"><legend>Query items (used if you Raise Query) — pre-filled by AI</legend>
+      {% for q in rec.query_items %}<label class="cb"><input type="checkbox" name="query_items" value="{{ q }}" checked> {{ q }}</label>{% endfor %}
+      <input name="extra_query" placeholder="Add another query item…">
+    </fieldset>
+    {% endif %}
+    <label>Comments / reasons (mandatory for rejection)<textarea name="comments" rows="3" placeholder="Reason for decision, cite clause where relevant"></textarea></label>
+    <div class="btnrow">
+      {% if claim.status == 'Approved' %}
+        <button class="btn primary" name="action" value="Settle">Mark Settled (payment released)</button>
+      {% else %}
+        <button class="btn approve" name="action" value="Approve" {{ 'data-override=1' if rec.decision!='Approve' }}>✓ Approve Claim</button>
+        <button class="btn query" name="action" value="Query" formnovalidate>? Raise Query</button>
+        <button class="btn reject" name="action" value="Reject" {{ 'data-override=1' if rec.decision!='Reject' }}>✕ Reject Claim</button>
+        <span class="muted small">AI suggests <b>{{ rec.decision }}</b>. Overrides are allowed and flagged in the audit trail.</span>
+      {% endif %}
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if current_user.role == 'reviewer' %}
+<div class="two">
+  <section class="card">
+    <h2>Review actions <small class="muted">(review_actions table)</small></h2>
+    <table class="grid compact">
+      <thead><tr><th>When</th><th>Action</th><th>Reviewer</th><th>AI said</th><th>Details</th></tr></thead>
+      {% for r in actions %}
+      <tr><td><small>{{ r.created_at|dt }}</small></td><td>{{ rec_pill(r.action) }}{% if r.overrode_ai %}<br><span class="tag warn">override</span>{% endif %}</td>
+        <td>{{ r.reviewer }}</td><td><small>{{ r.ai_recommendation }} ({{ r.ai_confidence|pct }})</small></td>
+        <td><small>{{ r.comments }}{% if r.approved_amount %}<br>Amount: {{ r.approved_amount|inr }}{% endif %}
+          {% for q in r.query_items|fromjson %}<br>• {{ q }}{% endfor %}</small></td></tr>
+      {% else %}<tr><td colspan="5" class="empty">No reviewer actions yet.</td></tr>{% endfor %}
+    </table>
+  </section>
+  <section class="card">
+    <h2>Audit trail</h2>
+    <ul class="timeline">
+      {% for l in audit %}<li><small>{{ l.created_at|dt }} · <b>{{ l.actor }}</b></small><div><b>{{ l.event }}</b> — {{ l.details }}</div></li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

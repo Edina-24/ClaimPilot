@@ -1,0 +1,12 @@
+Shanti Nursing Home
+--- Discharge Summary ---
+Pt. Name: Ramesh Patil    Age/Sex: 52/M
+Policy #: DHS-22-100109
+DOA: 23/11/2026   DOD: 25/11/2026
+Consultant: Dr. P. Jadhav (MD Medicine)
+Presenting complaints: Loose stools 12 episodes and vomiting since 1 day. Moderate dehydration, BP 96/60.
+Dx: Acute gastroenteritis with moderate dehydration
+Treatment given: IV fluids, antiemetics, antibiotics
+Investigations: Serum sodium 131 mEq/L, potassium 3.2 mEq/L (electrolyte imbalance). Stool routine: pus cells.
+Hospital course: IV fluids and electrolyte correction. Tolerating orally by day 2.
+Discharged in stable condition.

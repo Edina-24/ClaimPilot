@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Shanti Nursing Home
+Hospital ID: HSP-2001
+Patient Name: Ramesh Patil
+Policy No: DHS-22-100109
+Age: 52
+Date of Admission: 23/11/2026
+Provisional Diagnosis: Acute gastroenteritis with moderate dehydration
+Proposed Line of Treatment: IV fluids, antiemetics, antibiotics
+Estimated Cost: Rs. 15,000
+Treating Doctor: Dr. P. Jadhav (MD Medicine)

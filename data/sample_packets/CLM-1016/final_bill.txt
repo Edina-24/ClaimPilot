@@ -1,0 +1,17 @@
+City Heart Institute
+Hospital Bill / Invoice
+Invoice # CHI-IP-44120
+Pt. Name: Gopal Krishnan
+Policy #: DHS-20-100116
+DOA: 22/11/2026   DOD: 26/11/2026
+Description | Qty | Amt
+ICCU Charges | 2 days @ 9000 | 18000
+Room Charges - Single AC | 2 days @ 3000 | 6000
+Cardiologist Fees | - | 60000
+Cath Lab Charges | - | 55000
+Drug Eluting Stent | - | 38000
+Pharmacy & Medicines | - | 42000
+Investigations | - | 18500
+Consumables (Cath Lab) | - | 48000
+Nursing Charges | 4 days @ 1500 | 6000
+Net Payable: INR 291500

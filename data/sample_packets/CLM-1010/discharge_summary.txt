@@ -1,0 +1,17 @@
+METRO ORTHO & TRAUMA CENTRE
+DISCHARGE SUMMARY
+Hospital: Metro Ortho & Trauma Centre
+Hospital ID: HSP-1004
+Patient Name: Suresh Iyer
+Age / Sex: 63 / M
+Policy No: DHS-19-100110
+Date of Admission: 09/11/2026
+Date of Discharge: 14/11/2026
+Treating Doctor: Dr. V. Shetty (Orthopaedic Surgeon)
+Chief Complaints: Bilateral knee pain for 5 years, right worse. Failed conservative management with physiotherapy and analgesics.
+Final Diagnosis: Primary osteoarthritis right knee, Kellgren-Lawrence grade IV
+Procedure Performed: Right total knee replacement (cemented)
+Investigations: X-ray knee: grade IV OA right knee with loss of joint space and osteophytes.
+Course in Hospital: Right TKR done on 10/11/2026. Mobilised with walker on POD 1.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.

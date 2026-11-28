@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="patient-wrap" style="max-width:420px;margin-top:70px">
+  <div class="card pcard">
+    <h1>ClaimPilot sign in</h1>
+    <p class="muted">Choose a demo role to open the connected claim workflow.</p>
+    <form method="post">
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn primary" style="width:100%">Sign in</button>
+    </form>
+    <div class="pbox" style="margin-top:16px">
+      <b>Demo accounts</b>
+      <div class="small">Patient: <code>patient1</code> / <code>patient123</code></div>
+      <div class="small">Hospital: <code>hospital1</code> / <code>hospital123</code></div>
+      <div class="small">Reviewer: <code>reviewer1</code> / <code>reviewer123</code></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

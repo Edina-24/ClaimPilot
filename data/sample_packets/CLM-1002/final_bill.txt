@@ -1,0 +1,16 @@
+GREENLEAF EYE CENTRE
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: GreenLeaf Eye Centre
+Hospital ID: HSP-1003
+Bill No: GLE-2611-0457
+Patient Name: Priya Nair
+Policy No: DHS-21-100102
+Date of Admission: 18/11/2026
+Date of Discharge: 18/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Cataract Surgery Package (incl. standard IOL) | - | 62,000
+Premium IOL Upgrade - Multifocal Lens | - | 13,000
+-----------------------------------------------
+Grand Total: Rs. 75,000
+Authorised signatory, Billing Department

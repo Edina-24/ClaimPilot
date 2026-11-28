@@ -1,0 +1,21 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Bill No: SUN/26/87410
+Patient Name: Arjun Singh
+Policy No: DHS-26-100103
+Date of Admission: 05/11/2026
+Date of Discharge: 07/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Twin Sharing | 2 x 3,500 | 7,000
+Surgeon Fees | - | 40,000
+Anaesthetist Fees | - | 12,000
+OT Charges | - | 20,000
+Pharmacy & Medicines | - | 14,000
+Investigations | - | 7,500
+Surgical Consumables | - | 5,000
+-----------------------------------------------
+Grand Total: Rs. 105,500
+Authorised signatory, Billing Department

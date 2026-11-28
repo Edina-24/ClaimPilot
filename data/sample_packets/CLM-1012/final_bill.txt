@@ -1,0 +1,13 @@
+Lotus Care Hospital
+Hospital Bill / Invoice
+Invoice # LCH-B-55470
+Pt. Name: Vikram Joshi
+Policy #: DHS-24-100112
+DOA: 24/11/2026   DOD: 26/11/2026
+Description | Qty | Amt
+Room rent (Single AC) | 2 days @ 3000 | 6000
+Consultation charges | 2 days @ 1200 | 2400
+Pharmacy | - | 3200
+Laboratory investigations | - | 2600
+Nursing | 2 days @ 900 | 1800
+Net Payable: INR 16000

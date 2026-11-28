@@ -1,0 +1,12 @@
+City Heart Institute
+--- Discharge Summary ---
+Pt. Name: Gopal Krishnan    Age/Sex: 55/M
+Policy #: DHS-20-100116
+DOA: 22/11/2026   DOD: 26/11/2026
+Consultant: Dr. Anil Rao (Interventional Cardiologist)
+Presenting complaints: Sudden onset retrosternal chest pain for 2 hours with sweating.
+Dx: Acute inferior wall STEMI
+Treatment given: Primary PTCA with drug eluting stent to RCA
+Investigations: ECG: ST elevation II, III, aVF. Troponin I 12.4 ng/mL. Coronary angiography: 99% RCA occlusion.
+Hospital course: Primary PTCA with 1 DES to RCA. ICCU monitoring 48 hours. Discharged stable.
+Discharged in stable condition.

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ d.filename }}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <p class="crumb"><a href="{{ url_for('claim_detail', claim_id=d.claim_id) }}">{{ d.claim_id }}</a> / {{ d.filename }}</p>
+  <h1>{{ d.filename }} <span class="tag cat">{{ DOC_LABELS[d.doc_type] }}</span></h1>
+  <p class="muted">Classification + extraction confidence {{ d.confidence|pct }} · uploaded {{ d.uploaded_at|dt }}</p>
+</div></div>
+<div class="two">
+  <section class="card"><h2>Raw document text</h2><pre class="raw">{{ d.raw_text }}</pre></section>
+  <section class="card"><h2>Extracted fields</h2>
+    <table class="grid compact"><thead><tr><th>Field</th><th>Value</th><th>Matched text</th><th class="num">Conf.</th></tr></thead>
+    {% for k, v in d.fields.items() %}
+      {% if k == 'line_items' %}
+        <tr><td>Line items</td><td colspan="3">{{ v.value|length }} lines parsed</td></tr>
+      {% else %}
+        <tr><td>{{ k|replace('_',' ')|capitalize }}</td><td><b>{{ v.value }}</b></td><td><code>{{ v.raw }}</code></td><td class="num">{{ v.confidence|pct }}</td></tr>
+      {% endif %}
+    {% endfor %}</table>
+  </section>
+</div>
+{% endblock %}

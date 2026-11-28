@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_pill, rec_pill, risk_bar %}
+{% block title %}Claim Tracker{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Claim Journey Tracker</h1>
+    <p class="muted">Who holds each claim, what is pending, and why it is delayed — live against SLA.</p>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="{{ url_for('new_claim') }}">+ New claim packet</a>
+    <form method="post" action="{{ url_for('reset_demo') }}" onsubmit="return confirm('Reset all demo data? Reviewer actions will be cleared.')">
+      <button class="btn ghost">Reset demo data</button>
+    </form>
+  </div>
+</div>
+
+<section class="tiles">
+  <div class="tile"><span>Total claims</span><b>{{ stats.total }}</b></div>
+  <div class="tile"><span>Open (with someone)</span><b>{{ stats.pending }}</b></div>
+  <div class="tile good"><span>AI-ready to approve</span><b>{{ stats.auto_ready }}</b><small>clean, unambiguous</small></div>
+  <div class="tile bad"><span>High fraud risk</span><b>{{ stats.high_fraud }}</b></div>
+  <div class="tile warn"><span>SLA breached</span><b>{{ stats.sla_breach }}</b></div>
+  <div class="tile"><span>Claimed / Approved</span><b class="sm">{{ stats.claimed|inr }}</b><small>{{ stats.approved|inr }} approved</small></div>
+</section>
+
+<div class="chips">
+  <a href="{{ url_for('dashboard') }}" class="chip {{ 'on' if not status_filter }}">All</a>
+  {% for s, n in by_status|dictsort %}
+    <a href="{{ url_for('dashboard', status=s) }}" class="chip {{ 'on' if status_filter==s }}">{{ s }} <b>{{ n }}</b></a>
+  {% endfor %}
+</div>
+
+<div class="card flush">
+<table class="grid">
+  <thead><tr>
+    <th>Claim</th><th>Patient / Hospital</th><th class="num">Claimed</th><th>Status</th>
+    <th>Current owner &amp; pending action</th><th>Delay reason</th><th>AI recommendation</th><th>Fraud risk</th><th>Delay risk</th>
+  </tr></thead>
+  <tbody>
+  {% for c in claims %}
+    <tr class="{{ 'breach' if c.journey.sla_breached }}">
+      <td><a class="cid" href="{{ url_for('claim_detail', claim_id=c.claim_id) }}">{{ c.claim_id }}</a><br><small class="muted">{{ c.created_at|dt }}</small></td>
+      <td><b>{{ c.patient_name }}</b><br><small class="muted">{{ c.hospital_name or c.hospital_id }}{% if c.network == 0 %} · <span class="tag bad">Non-network</span>{% endif %}</small></td>
+      <td class="num">{{ c.claimed_amount|inr }}</td>
+      <td>{{ status_pill(c.status) }}</td>
+      <td><b>{{ c.journey.owner }}</b><br><small>{{ c.journey.pending_action }}</small></td>
+      <td><small>{{ c.journey.delay_reason }}</small>
+        {% if c.journey.sla_hours %}<br><small class="muted">{{ c.journey.hours_in_stage }}h in stage / SLA {{ c.journey.sla_hours }}h</small>{% endif %}</td>
+      <td>{{ rec_pill(c.recommendation, c.confidence) }}{% if c.ambiguous %}<br><span class="tag warn">needs judgement</span>{% endif %}</td>
+      <td>{{ risk_bar(c.fraud_risk) }}</td>
+      <td>{{ risk_bar(c.delay_risk) }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="9" class="empty">No claims.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

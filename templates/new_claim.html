@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}New Claim{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Submit a cashless claim packet</h1>
+<p class="muted">Upload the packet as the hospital TPA desk would. The copilot classifies each document, extracts fields, runs completeness, coverage, clinical and billing checks, and routes it to a reviewer.</p></div></div>
+<div class="two">
+<form class="card" method="post" enctype="multipart/form-data">
+  <label>Policy number <small class="muted">(optional - read from e-card if blank)</small>
+    <select name="policy_no"><option value="">Auto-detect from documents</option>
+      {% for p in policies %}<option value="{{ p.policy_no }}">{{ p.policy_no }} · {{ p.insured_name }}</option>{% endfor %}</select></label>
+  <label>Hospital <small class="muted">(optional - read from bill if blank)</small>
+    <select name="hospital_id"><option value="">Auto-detect from documents</option>
+      {% for h in hospitals %}<option value="{{ h.hospital_id }}">{{ h.name }} · {{ 'Network' if h.network else 'Non-network' }}</option>{% endfor %}</select></label>
+  <label>Documents (TXT, PDF; images need a vision LLM)<input type="file" name="files" multiple accept=".txt,.pdf,.png,.jpg,.jpeg,.webp"></label>
+  <label>…or paste document text<textarea name="pasted_text" rows="8" placeholder="Paste a discharge summary, bill, etc."></textarea></label>
+  <button class="btn primary">Submit &amp; analyse</button>
+</form>
+<div class="card">
+  <h2>Try it quickly</h2>
+  <ol class="small">
+    <li>Open the folder <code>data/sample_packets/</code> in this project — 16 synthetic packets, one folder per claim.</li>
+    <li>Pick any folder (e.g. <code>CLM-1010</code>) and select all its files above. Leave policy/hospital on auto-detect. Because that packet is already in the system, the copilot will flag it as a <b>duplicate claim</b> (Clause 7.3) — that is the duplicate detector working. Use <i>Reset demo data</i> on the tracker, or change the bill number, to see a fresh analysis.</li>
+    <li>Remove a file (e.g. the discharge summary) to see the missing-document flow, then upload it later from the claim page to watch the claim move from <i>Awaiting Documents</i> to <i>Pending Review</i>.</li>
+  </ol>
+  <h3>What the copilot recognises</h3>
+  <p class="small">Discharge summary · Final itemised bill · Policy e-card · Pre-auth form · Photo ID · Investigation report · Prescription · MLC/FIR. Labels may vary (e.g. <code>DOA</code>, <code>Pt. Name</code>, <code>Invoice #</code>, <code>Net Payable</code>).</p>
+</div>
+</div>
+{% endblock %}

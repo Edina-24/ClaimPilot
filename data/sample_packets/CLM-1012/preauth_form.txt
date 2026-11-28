@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Lotus Care Hospital
+Hospital ID: HSP-1002
+Patient Name: Vikram Joshi
+Policy No: DHS-24-100112
+Age: 31
+Date of Admission: 24/11/2026
+Provisional Diagnosis: Acute gastroenteritis
+Proposed Line of Treatment: Oral rehydration, antiemetics, observation
+Estimated Cost: Rs. 14,000
+Treating Doctor: Dr. Meera Rao (Physician)

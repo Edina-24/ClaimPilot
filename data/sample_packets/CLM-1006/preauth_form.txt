@@ -1,0 +1,11 @@
+REQUEST FOR CASHLESS HOSPITALISATION - PRE-AUTHORISATION FORM
+Hospital Name: Aster Valley Hospital
+Hospital ID: HSP-1005
+Patient Name: Mohammed Iqbal
+Policy No: DHS-23-100106
+Age: 49
+Date of Admission: 20/11/2026
+Provisional Diagnosis: Enteric fever
+Proposed Line of Treatment: IV antibiotics (Ceftriaxone), supportive care
+Estimated Cost: Rs. 41,000
+Treating Doctor: Dr. Thomas Varghese (Physician)

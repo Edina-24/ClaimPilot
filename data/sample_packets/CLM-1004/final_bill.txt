@@ -1,0 +1,14 @@
+Lotus Care Hospital
+Hospital Bill / Invoice
+Invoice # LCH-B-55102
+Pt. Name: Kavya Reddy
+Policy #: DHS-22-100104
+DOA: 01/11/2026   DOD: 10/11/2026
+Description | Qty | Amt
+Room rent (General Ward) | 9 days @ 2800 | 25200
+Consultation charges | 9 days @ 1200 | 10800
+Pharmacy | - | 18500
+Laboratory investigations | - | 14200
+Nursing | 9 days @ 900 | 8100
+IV consumables | - | 3800
+Net Payable: INR 80600

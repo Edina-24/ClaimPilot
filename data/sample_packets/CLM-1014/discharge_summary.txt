@@ -1,0 +1,12 @@
+Aster Valley Hospital
+--- Discharge Summary ---
+Pt. Name: Deepak Verma    Age/Sex: 38/M
+Policy #: DHS-22-100114
+DOA: 16/11/2026   DOD: 20/11/2026
+Consultant: Dr. Thomas Varghese (Physician)
+Presenting complaints: Persistent fever for 6 days with abdominal pain, not responding to oral antibiotics.
+Dx: Enteric fever
+Treatment given: IV antibiotics and supportive management
+Investigations: Typhidot IgM positive. Blood culture: Salmonella typhi sensitive to ceftriaxone.
+Hospital course: IV ceftriaxone for 4 days. Afebrile from day 3.
+Discharged in stable condition.

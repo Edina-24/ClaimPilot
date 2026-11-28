@@ -1,0 +1,22 @@
+METRO ORTHO & TRAUMA CENTRE
+FINAL BILL (IN-PATIENT) - ITEMISED
+Hospital: Metro Ortho & Trauma Centre
+Hospital ID: HSP-1004
+Bill No: MOT/26/7802
+Patient Name: Farhan Sheikh
+Policy No: DHS-26-100115
+Date of Admission: 15/11/2026
+Date of Discharge: 20/11/2026
+-----------------------------------------------
+Particulars | Qty x Rate | Amount (INR)
+Room Charges - Twin Sharing | 5 x 4,000 | 20,000
+Surgeon Fees | - | 45,000
+Anaesthetist Fees | - | 12,000
+OT Charges | - | 25,000
+Interlocking Nail Implant | - | 38,000
+Pharmacy & Medicines | - | 18,000
+Investigations (Lab & Radiology) | - | 9,500
+Nursing Charges | 5 x 1,000 | 5,000
+-----------------------------------------------
+Grand Total: Rs. 172,500
+Authorised signatory, Billing Department

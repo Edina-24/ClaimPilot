@@ -1,0 +1,17 @@
+SUNRISE MULTISPECIALITY HOSPITAL
+DISCHARGE SUMMARY
+Hospital: Sunrise Multispeciality Hospital
+Hospital ID: HSP-1001
+Patient Name: Harry Potter
+Age / Sex: 34 / M
+Policy No: DHS-24-100101
+Date of Admission: 10/09/2026
+Date of Discharge: 12/11/2026
+Treating Doctor: Dr. S. Kulkarni (General Surgeon)
+Chief Complaints: Pain in right iliac fossa for 2 days with fever and vomiting. RIF tenderness, McBurney point positive.
+Final Diagnosis: Acute appendicitis
+Procedure Performed: Laparoscopic appendectomy
+Investigations: USG abdomen: inflamed non-compressible appendix 9 mm. TLC 14,800/cumm (leukocytosis).
+Course in Hospital: Underwent laparoscopic appendectomy under GA on 10/11/2026. Post-op uneventful.
+Condition at Discharge: Stable
+Advice: Follow up after 7 days. Medicines as per prescription.
